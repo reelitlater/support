@@ -4,43 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
 <title>Vibe Reader on iPhone Duo</title>
-<meta name="description" content="Vibe Reader on iPhone Duo: folded and unfolded readlist, two-screen reading view, Insights beside the original, and Ask AI while you read.">
+<meta name="description" content="Vibe Reader on iPhone Duo: the readlist, summaries, Insights beside the original, and Ask AI while you read.">
 <link rel="icon" type="image/svg+xml" href="https://support.vibe-reader.com/assets/favicon.svg">
 <meta property="og:title" content="Vibe Reader on iPhone Duo">
 <meta property="og:image" content="https://support.vibe-reader.com/assets/og.png">
 <style>
-  :root{--bg:#0f1115;--text:#e6e7ea;--muted:#9a9fa8;--heading:#fff;--border:#262a33;--accent:#48E6B9;--bezel:#1c1f26;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;}
+  :root{--bg:#fff;--text:#3b3f46;--muted:#6b7078;--heading:#111317;--border:#e6e7ea;--accent:#0f9d78;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5;padding:48px 20px 80px;-webkit-font-smoothing:antialiased;}
   .wrap{max-width:1120px;margin:0 auto;}
   .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
   h1{color:var(--heading);font-size:clamp(26px,3.6vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:14px;}
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;}
+  .lede{font-size:17px;max-width:720px;margin-bottom:18px;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}
   .chip{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--border);color:var(--muted);}
   .chip a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);}
-  .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px;align-items:center;padding:44px 0;border-top:1px solid var(--border);}
-  .shots{display:flex;gap:16px;align-items:center;justify-content:center;}
-  .shots img{display:block;height:auto;max-width:100%;}
-  .raw img{border-radius:3.2% / 2.3%;border:1px solid var(--border);background:#000;}
-  .raw .outer{width:34%;border-radius:3% 11.5% 11.5% 3% / 2.1% 7.9% 7.9% 2.1%;}
-  .raw .inner{width:64%;}
-  .device{background:var(--bezel);border:1px solid #2c3039;border-radius:34px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.5);}
-  .device img{border-radius:22px;}
-  .device.outer{width:34%;border-radius:5% 14% 14% 5% / 3.4% 9.6% 9.6% 3.4%;padding:10px;}
-  .device.outer img{border-radius:3% 11.5% 11.5% 3% / 2.1% 7.9% 7.9% 2.1%;}
-  .device.inner{width:64%;}
-  .device.solo{width:88%;}
+  .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px;align-items:center;padding:28px 0;border-top:1px solid var(--border);}
+  video{display:block;width:100%;height:auto;background:#fff;}
   .cap{color:var(--heading);font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.4;}
   .cap small{display:block;font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin-bottom:10px;}
-  footer{font-size:12.5px;color:var(--muted);padding-top:28px;margin-top:40px;border-top:1px solid var(--border);}
+  footer{font-size:12.5px;color:var(--muted);padding-top:28px;margin-top:20px;border-top:1px solid var(--border);}
   footer a{color:var(--muted);}
-  @media (max-width:760px){
-    .row{grid-template-columns:1fr;gap:18px;padding:32px 0;}
-    .shots{flex-direction:column;}
-    .raw .outer,.raw .inner,.device.outer,.device.inner,.device.solo{width:100%;}
-    .device{border-radius:26px;padding:8px;}
-  }
+  @media (max-width:760px){.row{grid-template-columns:1fr;gap:12px;padding:24px 0;}}
 </style>
 </head>
 <body>
@@ -49,7 +36,6 @@
     <div class="eyebrow">Vibe Reader · iPhone Duo</div>
     <h1>Read, watch, and ask AI — on every posture of iPhone Duo.</h1>
     <div class="meta">
-      <span class="chip">Version 1.2.35</span>
       <span class="chip">Built for iPhone Duo</span>
       <span class="chip">16 Insight languages</span>
       <span class="chip"><a href="https://apps.apple.com/app/id6748338132">App Store</a></span>
@@ -57,37 +43,58 @@
   </header>
 
   <section class="row">
-    <div class="shots raw">
-      <img class="outer" src="img/01-folded.webp" alt="Readlist on the folded outer screen">
-      <img class="inner" src="img/02-unfolded.webp" alt="Readlist unfolded, two columns">
-    </div>
-    <p class="cap"><small>01 · READLIST</small>More room, so you find what you want faster.</p>
+    <video src="clips/01-readlist.mp4" poster="clips/01-readlist.webp" muted loop playsinline preload="metadata" aria-label="Unfolding iPhone Duo opens the readlist into two columns"></video>
+    <p class="cap"><small>01 · READLIST</small>Unfold, and there’s more room to find what you want.</p>
   </section>
 
   <section class="row">
-    <div class="shots">
-      <div class="device outer"><img src="img/03-reader-outer.webp" alt="Reading view on the outer screen"></div>
-      <div class="device inner"><img src="img/03-reader.webp" alt="Reading view on the inner screen"></div>
-    </div>
-    <p class="cap"><small>02 · READING VIEW</small>The same reading view on the outer and inner screens.</p>
+    <video src="clips/02-summary.mp4" poster="clips/02-summary.webp" muted loop playsinline preload="metadata" aria-label="A video opens with its summary"></video>
+    <p class="cap"><small>02 · LONG CONTENT INTO INSIGHTS</small>Open a video and start with the summary.</p>
   </section>
 
   <section class="row">
-    <div class="shots">
-      <div class="device solo"><img src="img/05-insight02.webp" alt="Video on the left, Insight on the right"></div>
-    </div>
-    <p class="cap"><small>03 · INSIGHTS</small>Read the Insight while the original plays on the left.</p>
+    <video src="clips/03-insights.mp4" poster="clips/03-insights.webp" muted loop playsinline preload="metadata" aria-label="The video plays on the left with Insights on the right"></video>
+    <p class="cap"><small>03 · CHECK THE ORIGINAL</small>Read the Insights while the original plays on the left, with translated subtitles.</p>
   </section>
 
   <section class="row">
-    <div class="shots">
-      <div class="device solo"><img src="img/06c-ask-selected.webp" alt="Ask AI panel on the left, Insight on the right"></div>
-    </div>
-    <p class="cap"><small>04 · ASK</small>Ask AI on the left while you keep reading.</p>
+    <video src="clips/04-ask.mp4" poster="clips/04-ask.webp" muted loop playsinline preload="metadata" aria-label="Selecting a sentence and asking AI in the left panel"></video>
+    <p class="cap"><small>04 · ASK MORE WHEN YOU NEED IT</small>Select a sentence and ask AI on the left while you keep reading.</p>
   </section>
 
-
-  <footer>Prepared for the App Store Featuring Nomination · <a href="https://support.vibe-reader.com">support.vibe-reader.com</a> · Seekrtech / 3pmfizz</footer>
+  <footer>© 3pmfizz.com · Contact: <a href="mailto:support@3pmfizz.com">support@3pmfizz.com</a></footer>
 </div>
+<script>
+(function(){
+  var videos=[].slice.call(document.querySelectorAll('video'));
+  var active=null,queued=false;
+  function pick(){
+    var mid=window.innerHeight/2,best=null,bestDist=Infinity;
+    videos.forEach(function(v){
+      var r=v.getBoundingClientRect();
+      if(r.bottom<=0||r.top>=window.innerHeight)return;
+      var d=Math.abs((r.top+r.bottom)/2-mid);
+      if(d<bestDist){bestDist=d;best=v;}
+    });
+    return best;
+  }
+  function update(){
+    queued=false;
+    var next=pick();
+    if(next===active)return;
+    videos.forEach(function(v){if(v!==next){v.pause();}});
+    active=next;
+    if(next){
+      next.currentTime=0;
+      var p=next.play();
+      if(p&&p.catch)p.catch(function(){});
+    }
+  }
+  function queue(){if(!queued){queued=true;requestAnimationFrame(update);}}
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue);
+  update();
+})();
+</script>
 </body>
 </html>
