@@ -176,10 +176,13 @@
     var utm = new URLSearchParams();
     utm.set('utm_source', source);
     utm.set('utm_campaign', clean(params.get('utm_campaign')) || 'download');
-    ['utm_medium', 'utm_content', 'utm_term'].forEach(function (k) {
+    ['utm_medium', 'utm_term'].forEach(function (k) {
       var v = clean(params.get(k));
       if (v) utm.set(k, v);
     });
+    // utm_content may carry a case-sensitive share token; keep its case.
+    var content = (params.get('utm_content') || '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 70);
+    if (content) utm.set('utm_content', content);
     document.getElementById('app-store').href = APP_STORE + encodeURIComponent(source) + '&mt=8';
     document.getElementById('play-store').href = PLAY_STORE + encodeURIComponent(utm.toString());
 
@@ -195,7 +198,7 @@
       'zh-Hant': { dl: '下載', shot: 'Vibe Reader App 畫面', appStoreTop: '立即下載', playTop: '立即下載', shots: ZH_SHOTS,
         tagline: '用等捷運的時間，<br><b>真正讀懂</b>你需要的產業知識。',
         sub: '把長影片、Podcast 和文章變成幾分鐘就能讀完的重點洞察，看不懂的地方隨時問 AI。' },
-      'zh-Hans': { dl: '下载', shot: 'Vibe Reader App 界面', appStoreTop: '立即下载', playTop: '立即下载', shots: ZH_SHOTS,
+      'zh-Hans': { dl: '下载', shot: 'Vibe Reader App 界面', appStoreTop: '立即下载', playTop: '立即下载',
         tagline: '用等地铁的时间，<br><b>真正读懂</b>你需要的行业知识。',
         sub: '把长视频、播客和文章变成几分钟就能读完的重点洞察，看不懂的地方随时问 AI。' },
       'ja': { dl: 'ダウンロード', shot: 'Vibe Reader アプリ画面', appStoreTop: 'ダウンロード', playTop: 'ダウンロード',
@@ -209,8 +212,8 @@
         sub: 'Lange Videos, Podcasts und Artikel werden zu Insights, die du in wenigen Minuten gelesen hast. Ist etwas unklar, frag jederzeit die KI.' },
       'es': { dl: 'Descargar', shot: 'Pantalla de la app Vibe Reader', appStoreTop: 'Descárgalo en', playTop: 'DISPONIBLE EN',
         tagline: 'Aprovecha tus trayectos.<br><b>Entiende de verdad</b> lo que importa en tu sector.',
-        sub: 'Convierte videos largos, podcasts y artículos en insights clave que lees en minutos. Si algo no te queda claro, pregúntale a la IA cuando quieras.' },
-      'fr': { dl: 'Télécharger', shot: "Écran de l'app Vibe Reader", appStoreTop: 'Télécharger dans', playTop: 'DISPONIBLE SUR',
+        sub: 'Convierte vídeos largos, podcasts y artículos en insights clave que lees en minutos. Si algo no te queda claro, pregúntale a la IA cuando quieras.' },
+      'fr': { dl: 'Télécharger', shot: "Écran de l'app Vibe Reader", appStoreTop: "Télécharger dans l'", playTop: 'DISPONIBLE SUR',
         tagline: 'Rentabilisez vos trajets.<br><b>Comprenez vraiment</b> ce qui compte dans votre domaine.',
         sub: "Transformez les longues vidéos, les podcasts et les articles en insights clés à lire en quelques minutes. Un point vous échappe ? Posez la question à l'IA à tout moment." },
       'it': { dl: 'Scarica', shot: "Schermata dell'app Vibe Reader", appStoreTop: 'Scarica su', playTop: 'DISPONIBILE SU',
@@ -229,28 +232,28 @@
         tagline: 'Manfaatkan waktu perjalananmu.<br><b>Benar-benar pahami</b> hal penting di bidangmu.',
         sub: 'Ubah video panjang, podcast, dan artikel jadi poin-poin penting yang bisa dibaca dalam hitungan menit. Ada yang kurang jelas? Tanyakan ke AI kapan saja.' },
       'th': { dl: 'ดาวน์โหลด', shot: 'หน้าจอแอป Vibe Reader', appStoreTop: 'ดาวน์โหลดบน', playTop: 'ดาวน์โหลดบน',
-        tagline: 'ใช้เวลาระหว่างเดินทางให้คุ้มค่า<br><b>เข้าใจอย่างแท้จริง</b> ในความรู้ที่สายงานของคุณต้องใช้',
+        tagline: 'ใช้เวลาระหว่างเดินทางให้คุ้มค่า<br>เข้าใจความรู้ที่สายงานของคุณต้องใช้<b>อย่างแท้จริง</b>',
         sub: 'เปลี่ยนวิดีโอยาว พอดแคสต์ และบทความ ให้เป็นประเด็นสำคัญที่อ่านจบได้ในไม่กี่นาที ตรงไหนไม่เข้าใจ ถาม AI ได้ทุกเมื่อ' },
-      'tr': { dl: 'İndir', shot: 'Vibe Reader uygulama ekranı', appStoreTop: 'Hemen indir', playTop: 'Hemen indir',
+      'tr': { dl: 'İndir', shot: 'Vibe Reader uygulama ekranı', appStoreTop: 'Hemen indir', playTop: 'HEMEN İNDİR',
         tagline: 'Yolda geçen zamanı değerlendir.<br>Alanında önemli olanı <b>gerçekten anla</b>.',
         sub: "Uzun videoları, podcast'leri ve makaleleri birkaç dakikada okuyabileceğin öne çıkan içgörülere dönüştür. Anlamadığın bir yer olursa istediğin zaman yapay zekâya sor." },
-      'vi': { dl: 'Tải xuống', shot: 'Màn hình ứng dụng Vibe Reader', appStoreTop: 'Tải về trên', playTop: 'Tải về trên',
+      'vi': { dl: 'Tải xuống', shot: 'Màn hình ứng dụng Vibe Reader', appStoreTop: 'Tải về trên', playTop: 'TẢI VỀ TRÊN',
         tagline: 'Tận dụng thời gian di chuyển.<br><b>Thực sự hiểu</b> những kiến thức bạn cần cho công việc.',
         sub: 'Biến video dài, podcast và bài viết thành những điểm chính đọc xong chỉ trong vài phút. Chỗ nào chưa rõ, cứ hỏi AI bất cứ lúc nào.' }
     };
     var CODES = Object.keys(T);
 
-    // Accepts our codes in any case plus browser tags: zh-TW / zh-HK / zh → zh-Hant,
-    // zh-CN / zh-SG / zh-Hans → zh-Hans, pt-* → pt-BR, ja-JP → ja …
+    // Accepts our codes in any case plus browser tags: zh-TW / zh-HK / zh-MO → zh-Hant,
+    // other zh (incl. bare zh) → zh-Hans (same rule as /i18n.js), pt-* → pt-BR, ja-JP → ja …
     function match(tag) {
       var l = String(tag || '').toLowerCase().replace(/_/g, '-');
       if (!l) return null;
       for (var i = 0; i < CODES.length; i++) if (CODES[i].toLowerCase() === l) return CODES[i];
-      if (l.indexOf('zh') === 0) return /hans|-cn|-sg|-my/.test(l) ? 'zh-Hans' : 'zh-Hant';
+      if (l === 'zh' || l.indexOf('zh-') === 0) return /hant|-(tw|hk|mo)(-|$)/.test(l) ? 'zh-Hant' : 'zh-Hans';
       var base = l.split('-')[0];
       if (base === 'pt') return 'pt-BR';
       if (base === 'in') return 'id';
-      return T[base] ? base : null;
+      return CODES.indexOf(base) !== -1 ? base : null;
     }
     function pick() {
       var q = match(params.get('lang'));
