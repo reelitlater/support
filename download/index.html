@@ -147,7 +147,7 @@
     // vibe-reader.com/download 302s here with its query string untouched, so
     // posts and bios can link either URL with ?s=<channel> or ?utm_source=….
     // Attribution codes are per CHANNEL only (Beef, 2026-11-30, VR-340): keep
-    // this list in sync with vibe-reader-web src/lib/download.ts, shared
+    // this list in sync with the vibe-reader-web CLAUDE.md channel list, shared
     // src/lib/storeLinks.ts and the backend's SignupAttribution::CHANNELS.
     var CHANNELS = ['threads', 'instagram', 'facebook', 'x', 'youtube', 'line', 'web', 'share'];
     var ALIASES = { ig: 'instagram', fb: 'facebook', twitter: 'x', yt: 'youtube', home: 'web', website: 'web' };
@@ -255,10 +255,13 @@
       if (base === 'in') return 'id';
       return CODES.indexOf(base) !== -1 ? base : null;
     }
+    // The old two-language page used 'zh' for Traditional Chinese, both in
+    // ?lang= links already shared and in saved choices; keep that meaning.
+    function legacy(v) { return v === 'zh' ? 'zh-Hant' : v; }
     function pick() {
-      var q = match(params.get('lang'));
+      var q = match(legacy(params.get('lang')));
       if (q) return q;
-      try { var s = match(localStorage.getItem('vr-lang')); if (s) return s; } catch (e) {}
+      try { var s = match(legacy(localStorage.getItem('vr-lang'))); if (s) return s; } catch (e) {}
       var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
       for (var i = 0; i < langs.length; i++) { var m = match(langs[i]); if (m) return m; }
       return 'en';
