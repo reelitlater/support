@@ -172,7 +172,12 @@
       return ALIASES[head] || 'other';
     }
     var params = new URLSearchParams(location.search);
-    var source = channel(params.get('utm_source')) || channel(params.get('s')) || 'web';
+    // Prefer whichever of utm_source / s= is a known channel: platforms can tack
+    // their own utm_source (e.g. chatgpt.com) onto a link we tagged with s=threads.
+    var fromUtm = channel(params.get('utm_source')), fromS = channel(params.get('s'));
+    var source = (fromUtm && fromUtm !== 'other') ? fromUtm
+      : (fromS && fromS !== 'other') ? fromS
+      : (fromUtm || fromS || 'web');
     var utm = new URLSearchParams();
     utm.set('utm_source', source);
     utm.set('utm_campaign', clean(params.get('utm_campaign')) || 'download');
