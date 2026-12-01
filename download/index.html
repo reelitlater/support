@@ -11,6 +11,23 @@
   <meta property="og:description" content="用等捷運的時間，真正讀懂你需要的產業知識。">
   <meta property="og:image" content="https://support.vibe-reader.com/assets/og.png">
   <meta property="og:url" content="https://support.vibe-reader.com/download/">
+  <link rel="alternate" hreflang="en" href="https://support.vibe-reader.com/download/?lang=en">
+  <link rel="alternate" hreflang="zh-Hant" href="https://support.vibe-reader.com/download/?lang=zh-Hant">
+  <link rel="alternate" hreflang="zh-Hans" href="https://support.vibe-reader.com/download/?lang=zh-Hans">
+  <link rel="alternate" hreflang="ja" href="https://support.vibe-reader.com/download/?lang=ja">
+  <link rel="alternate" hreflang="ko" href="https://support.vibe-reader.com/download/?lang=ko">
+  <link rel="alternate" hreflang="de" href="https://support.vibe-reader.com/download/?lang=de">
+  <link rel="alternate" hreflang="es" href="https://support.vibe-reader.com/download/?lang=es">
+  <link rel="alternate" hreflang="fr" href="https://support.vibe-reader.com/download/?lang=fr">
+  <link rel="alternate" hreflang="it" href="https://support.vibe-reader.com/download/?lang=it">
+  <link rel="alternate" hreflang="pt-BR" href="https://support.vibe-reader.com/download/?lang=pt-BR">
+  <link rel="alternate" hreflang="ru" href="https://support.vibe-reader.com/download/?lang=ru">
+  <link rel="alternate" hreflang="ar" href="https://support.vibe-reader.com/download/?lang=ar">
+  <link rel="alternate" hreflang="id" href="https://support.vibe-reader.com/download/?lang=id">
+  <link rel="alternate" hreflang="th" href="https://support.vibe-reader.com/download/?lang=th">
+  <link rel="alternate" hreflang="tr" href="https://support.vibe-reader.com/download/?lang=tr">
+  <link rel="alternate" hreflang="vi" href="https://support.vibe-reader.com/download/?lang=vi">
+  <link rel="alternate" hreflang="x-default" href="https://support.vibe-reader.com/download/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Vibe Reader">
   <meta name="twitter:card" content="summary_large_image">
@@ -45,9 +62,19 @@
     .phone.c { left:28%; transform:translateY(-50%); z-index:2; border-color:#4a4f5e; }
     footer { text-align:center; color:rgba(255,255,255,.3); font-size:12px; padding:0 20px 32px; line-height:1.8; }
     footer a { color:rgba(255,255,255,.5); text-decoration:none; }
-    .lang { position:fixed; top:16px; right:16px; z-index:10; display:flex; padding:3px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
-    .lang button { font:600 13px/1 'Inter','Noto Sans TC',sans-serif; color:rgba(255,255,255,.6); background:none; border:0; padding:7px 12px; border-radius:999px; cursor:pointer; }
-    .lang button[aria-pressed="true"] { background:#fff; color:#02061d; }
+    .lang { position:fixed; top:16px; right:16px; inset-inline-end:16px; z-index:10; }
+    [dir="rtl"] .lang { right:auto; left:16px; inset-inline-end:16px; }
+    .lang select { appearance:none; -webkit-appearance:none; font:600 13px/1 -apple-system,'Inter',system-ui,sans-serif; color:#fff; background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' stroke-opacity='.7' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:9px 30px 9px 14px; cursor:pointer; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+    .lang select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .lang select option { color:#02061d; background:#fff; }
+    [dir="rtl"] .lang select { background-position:left 12px center; padding:9px 14px 9px 30px; }
+    [dir="rtl"] .store-btn .text { text-align:right; }
+    :lang(zh-Hans) body { font-family:'Inter',-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif; }
+    :lang(ja) body { font-family:'Inter',-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; }
+    :lang(ko) body { font-family:'Inter',-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; }
+    :lang(ar) body, :lang(th) body { font-family:-apple-system,system-ui,"Segoe UI",Tahoma,sans-serif; }
+    :lang(ar) h1 { font-family:'Inter',sans-serif; }
+    :lang(ar) .tagline, :lang(th) .tagline { line-height:1.6; }
     footer a:hover { color:var(--accent); }
     @media (min-width:900px) {
       .wrap { grid-template-columns:1fr 1.05fr; min-height:100vh; padding:40px 40px; }
@@ -56,9 +83,25 @@
   </style>
 </head>
 <body>
-  <nav class="lang" aria-label="Language">
-    <button type="button" data-lang="zh">中文</button>
-    <button type="button" data-lang="en">EN</button>
+  <nav class="lang">
+    <select id="lang-select" aria-label="Language">
+      <option value="en">English</option>
+      <option value="zh-Hant" selected>繁體中文</option>
+      <option value="zh-Hans">简体中文</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="de">Deutsch</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+      <option value="pt-BR">Português (Brasil)</option>
+      <option value="ru">Русский</option>
+      <option value="ar">العربية</option>
+      <option value="id">Bahasa Indonesia</option>
+      <option value="th">ไทย</option>
+      <option value="tr">Türkçe</option>
+      <option value="vi">Tiếng Việt</option>
+    </select>
   </nav>
   <main class="wrap">
     <section>
@@ -82,13 +125,13 @@
       <p class="tagline" data-i18n="tagline">用等捷運的時間，<br><b>真正讀懂</b>你需要的產業知識。</p>
       <p class="sub" data-i18n="sub">把長影片、Podcast 和文章變成幾分鐘就能讀完的重點洞察，看不懂的地方隨時問 AI。</p>
       <div class="download-buttons">
-        <a class="store-btn" href="https://apps.apple.com/app/apple-store/id6748338132?pt=690486&ct=download-page&mt=8" aria-label="App Store 下載" target="_blank" rel="noopener">
+        <a class="store-btn" id="app-store" href="https://apps.apple.com/app/apple-store/id6748338132?pt=690486&ct=web&mt=8" aria-label="App Store" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-          <div class="text"><div class="top">Download on the</div><div class="bot">App Store</div></div>
+          <div class="text"><div class="top" data-i18n="appStoreTop">Download on the</div><div class="bot">App Store</div></div>
         </a>
-        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.seekrlab.reelit&referrer=utm_source%3Ddownload-page%26utm_medium%3Dreferral%26utm_campaign%3Ddownload-page" aria-label="Google Play 下載" target="_blank" rel="noopener">
+        <a class="store-btn" id="play-store" href="https://play.google.com/store/apps/details?id=com.seekrlab.reelit&referrer=utm_source%3Dweb%26utm_campaign%3Ddownload" aria-label="Google Play" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C3FF"/><stop offset="1" stop-color="#005CFF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE000"/><stop offset="1" stop-color="#FFBE00"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3A44"/><stop offset="1" stop-color="#C31162"/></linearGradient><linearGradient id="g4" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#32A071"/><stop offset="1" stop-color="#2DA771"/></linearGradient></defs><path fill="url(#g1)" d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92z"/><path fill="url(#g2)" d="M16.801 15.009l-2.302-2.302L17.698 9.51l2.807 1.626a1 1 0 010 1.73l-2.808 1.626-.896-1.483z"/><path fill="url(#g3)" d="M14.499 12.707l2.302 2.302-10.937 6.333 8.635-8.635z"/><path fill="url(#g4)" d="M5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
-          <div class="text"><div class="top">GET IT ON</div><div class="bot">Google Play</div></div>
+          <div class="text"><div class="top" data-i18n="playTop">GET IT ON</div><div class="bot">Google Play</div></div>
         </a>
       </div>
     </section>
@@ -101,45 +144,164 @@
   <footer>© 3PM Fizz Co., Ltd.<br><a href="mailto:shaohsuanpi@3pmfizz.com">shaohsuanpi@3pmfizz.com</a></footer>
   <script>
   (function () {
+    // ---- Store links -------------------------------------------------------
+    // vibe-reader.com/download 302s here with its query string untouched, so
+    // posts and bios can link either URL with ?s=<channel> or ?utm_source=….
+    // Attribution codes are per CHANNEL only (Beef, 2026-11-30, VR-340): keep
+    // this list in sync with the vibe-reader-web CLAUDE.md channel list, shared
+    // src/lib/storeLinks.ts and the backend's SignupAttribution::CHANNELS.
+    var CHANNELS = ['threads', 'instagram', 'facebook', 'x', 'youtube', 'line', 'web', 'share'];
+    var ALIASES = { ig: 'instagram', fb: 'facebook', twitter: 'x', yt: 'youtube', home: 'web', website: 'web' };
+    var APP_STORE = 'https://apps.apple.com/app/apple-store/id6748338132?pt=690486&ct=';
+    var PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.seekrlab.reelit&referrer=';
+
+    function clean(raw) {
+      return raw ? String(raw).toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 40) : '';
+    }
+    // threads-tw → threads, ig-en → instagram, event-xchange → event_xchange,
+    // unknown → other, empty → ''.
+    function channel(raw) {
+      var v = clean(raw);
+      if (!v) return '';
+      var ev = v.match(/^event[-_.](.+)$/);
+      if (ev) {
+        var name = ev[1].replace(/[-.]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+        return name ? ('event_' + name).slice(0, 40) : 'other';
+      }
+      var head = v.split(/[-_.]/)[0];
+      if (CHANNELS.indexOf(head) !== -1) return head;
+      return Object.prototype.hasOwnProperty.call(ALIASES, head) ? ALIASES[head] : 'other';
+    }
+    var params = new URLSearchParams(location.search);
+    // s= is only ever added by us, while platforms tack on their own utm_source
+    // (Instagram bio links add utm_source=ig, ChatGPT adds chatgpt.com), so a
+    // known s= wins, then a known utm_source; otherwise other, or web if neither.
+    var fromS = channel(params.get('s')), fromUtm = channel(params.get('utm_source'));
+    var source = (fromS && fromS !== 'other') ? fromS
+      : (fromUtm && fromUtm !== 'other') ? fromUtm
+      : (fromS || fromUtm || 'web');
+    var utm = new URLSearchParams();
+    utm.set('utm_source', source);
+    utm.set('utm_campaign', clean(params.get('utm_campaign')) || 'download');
+    // utm_medium=organic would make the backend file the install as organic
+    // (SignupAttribution#organic_install?), so never forward that value.
+    ['utm_medium', 'utm_term'].forEach(function (k) {
+      var v = clean(params.get(k));
+      if (v && !(k === 'utm_medium' && v === 'organic')) utm.set(k, v);
+    });
+    // utm_content is how a share link hands its (case-sensitive) share token to
+    // the backend, so forward it only for the share channel. Platforms add their
+    // own utm_content (Instagram: link_in_bio) that would look like a token.
+    if (source === 'share') {
+      var content = (params.get('utm_content') || '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 70);
+      if (content) utm.set('utm_content', content);
+    }
+    document.getElementById('app-store').href = APP_STORE + encodeURIComponent(source) + '&mt=8';
+    document.getElementById('play-store').href = PLAY_STORE + encodeURIComponent(utm.toString());
+
+    // ---- Language ----------------------------------------------------------
+    // Same 16 locales as the iOS / Android apps. Copy follows in-app wording;
+    // brand names stay untranslated.
+    var ZH_SHOTS = ['s2.webp', 's1.webp', 's3.webp'];
+    var EN_SHOTS = ['en_s1b.webp', 'en_s2.webp', 'en_s3.webp'];
     var T = {
-      zh: {
-        title: 'Vibe Reader · 下載',
-        tagline: '用等捷運的時間，<br><b>真正讀懂</b>你需要的產業知識。',
-        sub: '把長影片、Podcast 和文章變成幾分鐘就能讀完的重點洞察，看不懂的地方隨時問 AI。',
-        shots: { l: ['s2.webp', '洞察卡片畫面'], c: ['s1.webp', '導讀卡畫面'], r: ['s3.webp', '對照原片畫面'] }
-      },
-      en: {
-        title: 'Vibe Reader · Download',
+      'en': { dl: 'Download', shot: 'Vibe Reader app screen', appStoreTop: 'Download on the', playTop: 'GET IT ON',
         tagline: 'Make your commute count.<br><b>Truly understand</b> what matters in your field.',
-        sub: 'Turn long videos, podcasts and articles into key insights you can read in minutes. Ask AI whenever something is unclear.',
-        shots: { l: ['en_s1b.webp', 'Insight card'], c: ['en_s2.webp', 'Overview card'], r: ['en_s3.webp', 'Insight with the original video'] }
-      }
+        sub: 'Turn long videos, podcasts and articles into key insights you can read in minutes. Ask AI whenever something is unclear.' },
+      'zh-Hant': { dl: '下載', shot: 'Vibe Reader App 畫面', appStoreTop: '立即下載', playTop: '立即下載', shots: ZH_SHOTS,
+        tagline: '用等捷運的時間，<br><b>真正讀懂</b>你需要的產業知識。',
+        sub: '把長影片、Podcast 和文章變成幾分鐘就能讀完的重點洞察，看不懂的地方隨時問 AI。' },
+      'zh-Hans': { dl: '下载', shot: 'Vibe Reader App 界面', appStoreTop: '立即下载', playTop: '立即下载',
+        tagline: '用等地铁的时间，<br><b>真正读懂</b>你需要的行业知识。',
+        sub: '把长视频、播客和文章变成几分钟就能读完的重点洞察，看不懂的地方随时问 AI。' },
+      'ja': { dl: 'ダウンロード', shot: 'Vibe Reader アプリ画面', appStoreTop: 'ダウンロード', playTop: 'ダウンロード',
+        tagline: '通勤時間で、<br>必要な業界知識を<b>しっかり理解</b>。',
+        sub: '長い動画やポッドキャスト、記事を、数分で読めるインサイトに。わからないところは、いつでも AI に質問できます。' },
+      'ko': { dl: '다운로드', shot: 'Vibe Reader 앱 화면', appStoreTop: '다운로드', playTop: '다운로드',
+        tagline: '출퇴근 시간에<br>필요한 업계 지식을 <b>제대로 이해하세요</b>.',
+        sub: '긴 영상, 팟캐스트, 아티클을 몇 분 만에 읽을 수 있는 핵심 인사이트로 바꿔 드려요. 이해가 안 되는 부분은 언제든 AI에게 물어보세요.' },
+      'de': { dl: 'Download', shot: 'Vibe Reader App-Ansicht', appStoreTop: 'Laden im', playTop: 'JETZT BEI',
+        tagline: 'Mach mehr aus deinem Arbeitsweg.<br><b>Versteh wirklich</b>, was in deiner Branche zählt.',
+        sub: 'Lange Videos, Podcasts und Artikel werden zu Insights, die du in wenigen Minuten gelesen hast. Ist etwas unklar, frag jederzeit die KI.' },
+      'es': { dl: 'Descargar', shot: 'Pantalla de la app Vibe Reader', appStoreTop: 'Descárgalo en', playTop: 'DISPONIBLE EN',
+        tagline: 'Aprovecha tus trayectos.<br><b>Entiende de verdad</b> lo que importa en tu sector.',
+        sub: 'Convierte vídeos largos, podcasts y artículos en insights clave que lees en minutos. Si algo no te queda claro, pregúntale a la IA cuando quieras.' },
+      'fr': { dl: 'Télécharger', shot: "Écran de l'app Vibe Reader", appStoreTop: "Télécharger dans l'", playTop: 'DISPONIBLE SUR',
+        tagline: 'Rentabilisez vos trajets.<br><b>Comprenez vraiment</b> ce qui compte dans votre domaine.',
+        sub: "Transformez les longues vidéos, les podcasts et les articles en insights clés à lire en quelques minutes. Un point vous échappe ? Posez la question à l'IA à tout moment." },
+      'it': { dl: 'Scarica', shot: "Schermata dell'app Vibe Reader", appStoreTop: 'Scarica su', playTop: 'DISPONIBILE SU',
+        tagline: 'Sfrutta il tempo dei tuoi spostamenti.<br><b>Capisci davvero</b> ciò che conta nel tuo settore.',
+        sub: "Trasforma video lunghi, podcast e articoli in insight chiave da leggere in pochi minuti. Se qualcosa non ti è chiaro, chiedi all'IA quando vuoi." },
+      'pt-BR': { dl: 'Baixar', shot: 'Tela do app Vibe Reader', appStoreTop: 'Baixar na', playTop: 'DISPONÍVEL NO',
+        tagline: 'Aproveite o tempo no trajeto.<br><b>Entenda de verdade</b> o que importa na sua área.',
+        sub: 'Transforme vídeos longos, podcasts e artigos em insights que você lê em poucos minutos. Ficou com alguma dúvida? Pergunte à IA quando quiser.' },
+      'ru': { dl: 'Скачать', shot: 'Экран приложения Vibe Reader', appStoreTop: 'Загрузите в', playTop: 'ДОСТУПНО В',
+        tagline: 'Проводите дорогу с пользой.<br><b>По-настоящему разбирайтесь</b> в том, что важно в вашей сфере.',
+        sub: 'Длинные видео, подкасты и статьи превращаются в ключевые инсайты, которые можно прочитать за несколько минут. Если что-то непонятно, спросите ИИ в любой момент.' },
+      'ar': { dl: 'تنزيل', shot: 'شاشة تطبيق Vibe Reader', appStoreTop: 'حمّله من', playTop: 'احصل عليه من', rtl: true,
+        tagline: 'اجعل وقت تنقّلك مفيدًا.<br><b>افهم حقًا</b> ما يهمّ في مجالك.',
+        sub: 'حوّل الفيديوهات الطويلة والبودكاست والمقالات إلى أفكار رئيسية تقرؤها في دقائق، واسأل الذكاء الاصطناعي متى احتجت إلى توضيح.' },
+      'id': { dl: 'Unduh', shot: 'Tampilan aplikasi Vibe Reader', appStoreTop: 'Unduh di', playTop: 'TERSEDIA DI',
+        tagline: 'Manfaatkan waktu perjalananmu.<br><b>Benar-benar pahami</b> hal penting di bidangmu.',
+        sub: 'Ubah video panjang, podcast, dan artikel jadi poin-poin penting yang bisa dibaca dalam hitungan menit. Ada yang kurang jelas? Tanyakan ke AI kapan saja.' },
+      'th': { dl: 'ดาวน์โหลด', shot: 'หน้าจอแอป Vibe Reader', appStoreTop: 'ดาวน์โหลดบน', playTop: 'ดาวน์โหลดบน',
+        tagline: 'ใช้เวลาระหว่างเดินทางให้คุ้มค่า<br>เข้าใจความรู้ที่สายงานของคุณต้องใช้<b>อย่างแท้จริง</b>',
+        sub: 'เปลี่ยนวิดีโอยาว พอดแคสต์ และบทความ ให้เป็นประเด็นสำคัญที่อ่านจบได้ในไม่กี่นาที ตรงไหนไม่เข้าใจ ถาม AI ได้ทุกเมื่อ' },
+      'tr': { dl: 'İndir', shot: 'Vibe Reader uygulama ekranı', appStoreTop: 'Hemen indir', playTop: 'HEMEN İNDİR',
+        tagline: 'Yolda geçen zamanı değerlendir.<br>Alanında önemli olanı <b>gerçekten anla</b>.',
+        sub: "Uzun videoları, podcast'leri ve makaleleri birkaç dakikada okuyabileceğin öne çıkan içgörülere dönüştür. Anlamadığın bir yer olursa istediğin zaman yapay zekâya sor." },
+      'vi': { dl: 'Tải xuống', shot: 'Màn hình ứng dụng Vibe Reader', appStoreTop: 'Tải về trên', playTop: 'TẢI VỀ TRÊN',
+        tagline: 'Tận dụng thời gian di chuyển.<br><b>Thực sự hiểu</b> những kiến thức bạn cần cho công việc.',
+        sub: 'Biến video dài, podcast và bài viết thành những điểm chính đọc xong chỉ trong vài phút. Chỗ nào chưa rõ, cứ hỏi AI bất cứ lúc nào.' }
     };
+    var CODES = Object.keys(T);
+
+    // Accepts our codes in any case plus browser tags: zh-TW / zh-HK / zh-MO → zh-Hant,
+    // other zh (incl. bare zh) → zh-Hans (same rule as /i18n.js), pt-* → pt-BR, ja-JP → ja …
+    function match(tag) {
+      var l = String(tag || '').toLowerCase().replace(/_/g, '-');
+      if (!l) return null;
+      for (var i = 0; i < CODES.length; i++) if (CODES[i].toLowerCase() === l) return CODES[i];
+      if (l === 'zh' || l.indexOf('zh-') === 0) return /hant|-(tw|hk|mo)(-|$)/.test(l) ? 'zh-Hant' : 'zh-Hans';
+      var base = l.split('-')[0];
+      if (base === 'pt') return 'pt-BR';
+      if (base === 'in') return 'id';
+      return CODES.indexOf(base) !== -1 ? base : null;
+    }
+    // The old two-language page used 'zh' for Traditional Chinese, both in
+    // ?lang= links already shared and in saved choices; keep that meaning.
+    function legacy(v) { return String(v || '').toLowerCase() === 'zh' ? 'zh-Hant' : v; }
     function pick() {
-      var q = new URLSearchParams(location.search).get('lang');
-      if (q === 'zh' || q === 'en') return q;
-      try { var s = localStorage.getItem('vr-lang'); if (s === 'zh' || s === 'en') return s; } catch (e) {}
-      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
-      for (var i = 0; i < langs.length; i++) {
-        var l = (langs[i] || '').toLowerCase();
-        if (l.indexOf('zh') === 0) return 'zh';
-        if (l.indexOf('en') === 0) return 'en';
-      }
+      var q = match(legacy(params.get('lang')));
+      if (q) return q;
+      try { var s = match(legacy(localStorage.getItem('vr-lang'))); if (s) return s; } catch (e) {}
+      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < langs.length; i++) { var m = match(langs[i]); if (m) return m; }
       return 'en';
     }
+    var select = document.getElementById('lang-select');
     function apply(lang) {
-      var t = T[lang];
-      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
-      document.title = t.title;
+      var t = T[lang], shots = t.shots || EN_SHOTS;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.rtl ? 'rtl' : 'ltr';
+      document.title = 'Vibe Reader · ' + t.dl;
       document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = t[el.dataset.i18n]; });
-      document.querySelectorAll('[data-shot]').forEach(function (img) { var s = t.shots[img.dataset.shot]; img.src = s[0]; img.alt = s[1]; });
-      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang); });
-    }
-    document.querySelectorAll('.lang button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        try { localStorage.setItem('vr-lang', b.dataset.lang); } catch (e) {}
-        apply(b.dataset.lang);
+      ['l', 'c', 'r'].forEach(function (k, i) {
+        var img = document.querySelector('[data-shot="' + k + '"]');
+        img.src = shots[i]; img.alt = t.shot;
       });
+      document.getElementById('app-store').setAttribute('aria-label', 'App Store · ' + t.dl);
+      document.getElementById('play-store').setAttribute('aria-label', 'Google Play · ' + t.dl);
+      select.value = lang;
+    }
+    select.addEventListener('change', function () {
+      var lang = select.value;
+      try { localStorage.setItem('vr-lang', lang); } catch (e) {}
+      // Keep every other query param (s=, utm_*, …) and put the language in the URL.
+      var url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+      apply(lang);
     });
     apply(pick());
   })();
