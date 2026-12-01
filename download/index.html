@@ -170,7 +170,7 @@
       }
       var head = v.split(/[-_.]/)[0];
       if (CHANNELS.indexOf(head) !== -1) return head;
-      return ALIASES[head] || 'other';
+      return Object.prototype.hasOwnProperty.call(ALIASES, head) ? ALIASES[head] : 'other';
     }
     var params = new URLSearchParams(location.search);
     // s= is only ever added by us, while platforms tack on their own utm_source
@@ -187,9 +187,13 @@
       var v = clean(params.get(k));
       if (v) utm.set(k, v);
     });
-    // utm_content may carry a case-sensitive share token; keep its case.
-    var content = (params.get('utm_content') || '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 70);
-    if (content) utm.set('utm_content', content);
+    // utm_content is how a share link hands its (case-sensitive) share token to
+    // the backend, so forward it only for the share channel. Platforms add their
+    // own utm_content (Instagram: link_in_bio) that would look like a token.
+    if (source === 'share') {
+      var content = (params.get('utm_content') || '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 70);
+      if (content) utm.set('utm_content', content);
+    }
     document.getElementById('app-store').href = APP_STORE + encodeURIComponent(source) + '&mt=8';
     document.getElementById('play-store').href = PLAY_STORE + encodeURIComponent(utm.toString());
 
